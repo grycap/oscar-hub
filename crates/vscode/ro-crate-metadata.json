@@ -22,8 +22,8 @@
       ],
       "datePublished": "2026-11-24",
       "url": "https://github.com/grycap/oscar-hub/tree/main/crates/vscode",
-      "name": "VS Code Server",
-      "description": "OSCAR service that deploys VSCode Server with a MinIO-backed workspace.",
+      "name": "Visual Studio Code",
+      "description": "OSCAR service that deploys VSCode Server with a bucket-based workspace and a persistent volume.",
       "license": {
         "@id": "https://www.apache.org/licenses/LICENSE-2.0"
       },
@@ -34,7 +34,7 @@
         "1 vCPU",
         "0 GPU"
       ],
-      "serviceType": "interactive",
+      "serviceType": "exposed",
       "isBasedOn": {
         "@id": "https://hub.docker.com/r/linuxserver/code-server"
       },
