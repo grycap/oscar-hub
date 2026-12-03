@@ -1,0 +1,213 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.2/context"
+  ],
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "ro-crate-metadata.json",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": [
+        "Dataset",
+        "Service",
+        "SoftwareApplication"
+      ],
+      "datePublished": "2026-12-03",
+      "url": "https://github.com/grycap/oscar-hub/tree/main/crates/anydoc",
+      "name": "AnyDoc Markdown Service",
+      "description": "Synchronous HTTP service that converts binary documents, including PDFs, to Markdown using AnyDoc.",
+      "applicationCategory": "OSCAR Service",
+      "memoryRequirements": "1 GiB",
+      "processorRequirements": [
+        "1 vCPU",
+        "0 GPU"
+      ],
+      "serviceType": "synchronous",
+      "isBasedOn": {
+        "@id": "https://github.com/firecrawl/anydoc"
+      },
+      "softwareRequirements": [
+        {
+          "@id": "#software-anydoc"
+        }
+      ],
+      "subjectOf": [
+        {
+          "@id": "#acceptance-test-sync"
+        }
+      ],
+      "hasPart": [
+        {
+          "@id": "fdl.yml"
+        },
+        {
+          "@id": "README.md"
+        },
+        {
+          "@id": "input.pdf"
+        },
+        {
+          "@id": "docker/"
+        }
+      ]
+    },
+    {
+      "@id": "fdl.yml",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "OSCAR Service Definition",
+      "encodingFormat": "text/yaml"
+    },
+    {
+      "@id": "README.md",
+      "@type": [
+        "File",
+        "TextDigitalDocument"
+      ],
+      "name": "Usage Notes",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "input.pdf",
+      "@type": [
+        "File",
+        "MediaObject"
+      ],
+      "name": "Sample Input PDF",
+      "encodingFormat": "application/pdf"
+    },
+    {
+      "@id": "docker/",
+      "@type": "Dataset",
+      "name": "HTTP server image source",
+      "hasPart": [
+        {
+          "@id": "docker/api.py"
+        },
+        {
+          "@id": "docker/Dockerfile"
+        }
+      ]
+    },
+    {
+      "@id": "docker/api.py",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "AnyDoc HTTP API",
+      "encodingFormat": "text/x-python"
+    },
+    {
+      "@id": "docker/Dockerfile",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "HTTP Server Dockerfile",
+      "encodingFormat": "text/plain"
+    },
+    {
+      "@id": "#software-anydoc",
+      "@type": "SoftwareApplication",
+      "name": "firecrawl-anydoc",
+      "version": "0.2.5",
+      "url": "https://github.com/firecrawl/anydoc"
+    },
+    {
+      "@id": "https://github.com/firecrawl/anydoc",
+      "@type": "SoftwareSourceCode",
+      "name": "AnyDoc"
+    },
+    {
+      "@id": "#acceptance-test-sync",
+      "@type": "HowTo",
+      "name": "Synchronous AnyDoc acceptance test",
+      "description": "Send the sample PDF as raw binary data to the deployed service and verify that the response is nonempty Markdown.",
+      "tool": [
+        {
+          "@id": "#tool-curl"
+        }
+      ],
+      "supply": [
+        {
+          "@id": "#supply-input-pdf"
+        }
+      ],
+      "step": [
+        {
+          "@id": "#step-sync-run"
+        }
+      ]
+    },
+    {
+      "@id": "#tool-curl",
+      "@type": "HowToTool",
+      "name": "curl"
+    },
+    {
+      "@id": "#supply-input-pdf",
+      "@type": "HowToSupply",
+      "name": "Sample input PDF",
+      "item": {
+        "@id": "input.pdf"
+      }
+    },
+    {
+      "@id": "#step-sync-run",
+      "@type": "HowToStep",
+      "position": 1,
+      "text": "Set OSCAR_ENDPOINT and OSCAR_TOKEN, send the PDF bytes, and check that output.md is nonempty.",
+      "potentialAction": {
+        "@id": "#action-sync-run"
+      }
+    },
+    {
+      "@id": "#action-sync-run",
+      "@type": "ConsumeAction",
+      "name": "Run AnyDoc service synchronously",
+      "object": {
+        "@id": "input.pdf"
+      },
+      "target": {
+        "@id": "#entry-sync-run"
+      },
+      "result": {
+        "@id": "#expected-output"
+      },
+      "additionalProperty": [
+        {
+          "@id": "#command-template-sync-run"
+        }
+      ]
+    },
+    {
+      "@id": "#entry-sync-run",
+      "@type": "EntryPoint",
+      "httpMethod": "POST",
+      "contentType": "application/pdf"
+    },
+    {
+      "@id": "#expected-output",
+      "@type": "TextDigitalDocument",
+      "name": "Generated Markdown",
+      "description": "Nonempty Markdown returned as UTF-8 text/plain."
+    },
+    {
+      "@id": "#command-template-sync-run",
+      "@type": "PropertyValue",
+      "propertyID": "commandTemplate",
+      "value": "curl --fail-with-body -X POST -H \"Authorization: Bearer $OSCAR_TOKEN\" -H \"Content-Type: application/pdf\" --data-binary @{input} \"$OSCAR_ENDPOINT/run/anydoc-http\" -o output.md && test -s output.md"
+    }
+  ]
+}

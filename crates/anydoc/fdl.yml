@@ -1,0 +1,11 @@
+functions:
+  oscar:
+  - cluster:
+      name: anydoc-http
+      image: ghcr.io/grycap/anydoc-http
+      cpu: '1'
+      memory: 1Gi
+      synchronous:
+        mode: http
+        min_scale: 0
+        max_scale: 1
