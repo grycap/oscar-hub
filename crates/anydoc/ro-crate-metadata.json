@@ -57,9 +57,6 @@
         },
         {
           "@id": "input.pdf"
-        },
-        {
-          "@id": "docker/"
         }
       ]
     },
@@ -89,37 +86,6 @@
       ],
       "name": "Sample Input PDF",
       "encodingFormat": "application/pdf"
-    },
-    {
-      "@id": "docker/",
-      "@type": "Dataset",
-      "name": "HTTP server image source",
-      "hasPart": [
-        {
-          "@id": "docker/api.py"
-        },
-        {
-          "@id": "docker/Dockerfile"
-        }
-      ]
-    },
-    {
-      "@id": "docker/api.py",
-      "@type": [
-        "File",
-        "SoftwareSourceCode"
-      ],
-      "name": "AnyDoc HTTP API",
-      "encodingFormat": "text/x-python"
-    },
-    {
-      "@id": "docker/Dockerfile",
-      "@type": [
-        "File",
-        "SoftwareSourceCode"
-      ],
-      "name": "HTTP Server Dockerfile",
-      "encodingFormat": "text/plain"
     },
     {
       "@id": "#software-anydoc",
