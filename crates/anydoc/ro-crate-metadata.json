@@ -38,6 +38,9 @@
       "isBasedOn": {
         "@id": "https://github.com/firecrawl/anydoc"
       },
+      "author": {
+        "@id": "#author"
+      },
       "softwareRequirements": [
         {
           "@id": "#software-anydoc"
@@ -86,6 +89,15 @@
       ],
       "name": "Sample Input PDF",
       "encodingFormat": "application/pdf"
+    },
+    {
+      "@id": "#author",
+      "@type": "Organization",
+      "name": "GRyCAP-UPV",
+      "url": "https://www.grycap.upv.es/",
+      "parentOrganization": {
+        "@id": "UPV"
+      }
     },
     {
       "@id": "#software-anydoc",
