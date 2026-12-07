@@ -24,6 +24,10 @@
       "url": "https://github.com/grycap/oscar-hub/tree/main/crates/anydoc",
       "name": "AnyDoc Markdown Service",
       "description": "Synchronous HTTP service that converts binary documents, including PDFs, to Markdown using AnyDoc.",
+      "license": {
+        "@id": "https://opensource.org/license/mit"
+      },
+      "version": "1.0.0",
       "applicationCategory": "OSCAR Service",
       "memoryRequirements": "1 GiB",
       "processorRequirements": [
@@ -126,7 +130,7 @@
     },
     {
       "@id": "https://github.com/firecrawl/anydoc",
-      "@type": "SoftwareSourceCode",
+      "@type": "CreativeWork",
       "name": "AnyDoc"
     },
     {
