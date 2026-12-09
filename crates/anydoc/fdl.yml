@@ -2,7 +2,7 @@ functions:
   oscar:
   - cluster:
       name: anydoc-http
-      image: ghcr.io/grycap/anydoc-http
+      image: ghcr.io/grycap/anydoc
       cpu: '1'
       memory: 1Gi
       synchronous:
