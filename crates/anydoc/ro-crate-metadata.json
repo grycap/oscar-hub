@@ -107,7 +107,7 @@
       "@id": "#acceptance-test-sync",
       "@type": "HowTo",
       "name": "Synchronous AnyDoc acceptance test",
-      "description": "Invoke the AnyDoc service with a sample PDF and verify that the response is nonempty Markdown.",
+      "description": "Invoke the AnyDoc service with a sample PDF and verify that the response is nonempty Markdown text.",
       "tool": [
         {
           "@id": "#tool-oscar-cli"
@@ -179,7 +179,8 @@
       "@id": "#expected-output",
       "@type": "PropertyValue",
       "name": "Expected AnyDoc output",
-      "value": "Nonempty Markdown"
+      "description": "The expected output of the AnyDoc service as nonempty Markdown text.",
+      "value": "Docling Demonstration Document"
     },
     {
       "@id": "#command-template-sync-run",
