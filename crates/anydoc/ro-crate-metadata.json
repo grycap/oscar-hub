@@ -35,17 +35,9 @@
         "0 GPU"
       ],
       "serviceType": "synchronous",
-      "isBasedOn": {
-        "@id": "https://github.com/firecrawl/anydoc"
-      },
       "author": {
         "@id": "#author"
       },
-      "softwareRequirements": [
-        {
-          "@id": "#software-anydoc"
-        }
-      ],
       "subjectOf": [
         {
           "@id": "#acceptance-test-sync"
@@ -69,7 +61,7 @@
         "File",
         "SoftwareSourceCode"
       ],
-      "name": "OSCAR Service Definition",
+      "name": "AnyDoc Service Definition",
       "encodingFormat": "text/yaml"
     },
     {
@@ -78,7 +70,7 @@
         "File",
         "TextDigitalDocument"
       ],
-      "name": "Usage Notes",
+      "name": "AnyDoc Usage Notes",
       "encodingFormat": "text/markdown"
     },
     {
@@ -87,7 +79,7 @@
         "File",
         "MediaObject"
       ],
-      "name": "Sample Input PDF",
+      "name": "Sample AnyDoc Input PDF",
       "encodingFormat": "application/pdf"
     },
     {
@@ -115,10 +107,10 @@
       "@id": "#acceptance-test-sync",
       "@type": "HowTo",
       "name": "Synchronous AnyDoc acceptance test",
-      "description": "Send the sample PDF as raw binary data to the deployed service and verify that the response is nonempty Markdown.",
+      "description": "Invoke the AnyDoc service with a sample PDF and verify that the response is nonempty Markdown.",
       "tool": [
         {
-          "@id": "#tool-curl"
+          "@id": "#tool-oscar-cli"
         }
       ],
       "supply": [
@@ -133,9 +125,12 @@
       ]
     },
     {
-      "@id": "#tool-curl",
+      "@id": "#tool-oscar-cli",
       "@type": "HowToTool",
-      "name": "curl"
+      "name": "OSCAR CLI",
+      "item": {
+        "@id": "#oscar-cli"
+      }
     },
     {
       "@id": "#supply-input-pdf",
@@ -149,7 +144,7 @@
       "@id": "#step-sync-run",
       "@type": "HowToStep",
       "position": 1,
-      "text": "Set OSCAR_ENDPOINT and OSCAR_TOKEN, send the PDF bytes, and check that output.md is nonempty.",
+      "text": "Run the AnyDoc service with the provided sample PDF.",
       "potentialAction": {
         "@id": "#action-sync-run"
       }
@@ -176,20 +171,40 @@
     {
       "@id": "#entry-sync-run",
       "@type": "EntryPoint",
-      "httpMethod": "POST",
-      "contentType": "application/pdf"
+      "actionApplication": {
+        "@id": "#oscar-cli"
+      }
     },
     {
       "@id": "#expected-output",
-      "@type": "TextDigitalDocument",
-      "name": "Generated Markdown",
-      "description": "Nonempty Markdown returned as UTF-8 text/plain."
+      "@type": "PropertyValue",
+      "name": "Expected AnyDoc output",
+      "value": "Nonempty Markdown"
     },
     {
       "@id": "#command-template-sync-run",
       "@type": "PropertyValue",
       "propertyID": "commandTemplate",
-      "value": "curl --fail-with-body -X POST -H \"Authorization: Bearer $OSCAR_TOKEN\" -H \"Content-Type: application/pdf\" --data-binary @{input} \"$OSCAR_ENDPOINT/run/anydoc-http\" -o output.md && test -s output.md"
+      "value": "oscar-cli service run anydoc-http --raw --file-input {input}"
+    },
+    {
+      "@id": "UPV",
+      "@type": "Organization",
+      "name": "Universitat Politècnica de València",
+      "url": "https://www.upv.es"
+    },
+    {
+      "@id": "https://opensource.org/license/mit",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "identifier": "SPDX:MIT"
+    },
+    {
+      "@id": "#oscar-cli",
+      "@type": "SoftwareApplication",
+      "name": "OSCAR CLI",
+      "url": "https://github.com/grycap/oscar-cli",
+      "version": "v2.2.0"
     }
   ]
 }
