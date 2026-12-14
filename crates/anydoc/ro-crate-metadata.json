@@ -51,6 +51,9 @@
           "@id": "README.md"
         },
         {
+          "@id": "icon.png"
+        },
+        {
           "@id": "input.pdf"
         }
       ]
@@ -72,6 +75,15 @@
       ],
       "name": "AnyDoc Usage Notes",
       "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "icon.png",
+      "@type": [
+        "File",
+        "ImageObject"
+      ],
+      "name": "AnyDoc Service Icon",
+      "encodingFormat": "image/png"
     },
     {
       "@id": "input.pdf",
