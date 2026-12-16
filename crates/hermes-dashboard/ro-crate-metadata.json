@@ -1,0 +1,137 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.2/context",
+    {
+      "Agent": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#Agent",
+      "AgentSoul": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#AgentSoul",
+      "agentMode": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#agentMode",
+      "agentSoul": {"@id": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#agentSoul", "@type": "@id"}
+    }
+  ],
+  "@graph": [
+    {
+      "@type": "CreativeWork",
+      "@id": "ro-crate-metadata.json",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": [
+        "Dataset",
+        "Service",
+        "SoftwareApplication",
+        "Agent"
+      ],
+      "conformsTo": {
+        "@id": "https://github.com/grycap/oscar-agents/tree/devel/profiles/oscar-agent-1.1"
+      },
+      "datePublished": "2026-04-28",
+      "version": "0.1.0",
+      "url": "https://github.com/grycap/oscar-agents/tree/devel/crates/hermes-dashboard",
+      "name": "OSCAR Hermes Dashboard",
+      "description": "OSCAR exposed service that runs the official Hermes Agent Docker image as a persistent browser-accessible dashboard with embedded TUI chat. The service stores Hermes configuration, sessions, memory, skills, and workspace data in a mounted OSCAR volume, while users configure an external or already deployed OpenAI-compatible LLM provider.",
+      "license": {
+        "@id": "https://opensource.org/license/mit"
+      },
+      "applicationCategory": "OSCAR Agent",
+      "memoryRequirements": "2 GiB",
+      "processorRequirements": [
+        "2 vCPU",
+        "0 GPU"
+      ],
+      "serviceType": "exposed",
+      "agentMode": "exposed",
+      "isBasedOn": {
+        "@id": "https://github.com/NousResearch/hermes-agent"
+      },
+      "agentSoul": {
+        "@id": "SOUL.md"
+      },
+      "author": {
+        "@id": "#author"
+      },
+      "hasPart": [
+        {
+          "@id": "fdl.yml"
+        },
+        {
+          "@id": "script.sh"
+        },
+        {
+          "@id": "SOUL.md"
+        },
+        {
+          "@id": "icon.png"
+        }
+      ]
+    },
+    {
+      "@id": "fdl.yml",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Service Definition (FDL)",
+      "encodingFormat": "text/yaml"
+    },
+    {
+      "@id": "script.sh",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Service Execution Script",
+      "encodingFormat": "text/x-shellscript"
+    },
+    {
+      "@id": "SOUL.md",
+      "@type": [
+        "File",
+        "CreativeWork",
+        "AgentSoul"
+      ],
+      "name": "Hermes Dashboard Soul",
+      "description": "Identity, behavior, and instructions for the Hermes Dashboard agent.",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "icon.png",
+      "@type": [
+        "File",
+        "ImageObject"
+      ],
+      "name": "Service Icon",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@id": "#author",
+      "@type": "Organization",
+      "name": "GRyCAP"
+    },
+    {
+      "@id": "https://opensource.org/license/mit",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "identifier": "SPDX:MIT"
+    },
+    {
+      "@id": "https://github.com/NousResearch/hermes-agent",
+      "@type": "SoftwareApplication",
+      "name": "Hermes Agent",
+      "version": "v2026.9.7",
+      "description": "Open-source agentic AI system by Nous Research with tools, skills, memory, and multi-platform interfaces.",
+      "url": "https://github.com/NousResearch/hermes-agent"
+    },
+    {
+      "@id": "https://github.com/grycap/oscar-agents/tree/devel/profiles/oscar-agent-1.1",
+      "@type": "Profile",
+      "name": "OSCAR Agent Profile 1.1",
+      "description": "Agent-specific extension of RO-Crate 1.2."
+    }
+  ]
+}
