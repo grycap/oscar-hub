@@ -1,0 +1,167 @@
+{
+  "@context": [
+    "https://w3id.org/ro/crate/1.2/context",
+    {
+      "Agent": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#Agent",
+      "AgentSoul": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#AgentSoul",
+      "AgentSkill": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#AgentSkill",
+      "agentMode": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#agentMode",
+      "agentSoul": {"@id": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#agentSoul", "@type": "@id"},
+      "agentSkills": {"@id": "https://github.com/grycap/oscar-agents/tree/main/profiles/oscar-agent-1.1#agentSkills", "@type": "@id"}
+    }
+  ],
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.2"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": [
+        "Dataset",
+        "Service",
+        "SoftwareApplication",
+        "Agent"
+      ],
+      "conformsTo": {
+        "@id": "https://github.com/grycap/oscar-agents/tree/devel/profiles/oscar-agent-1.1"
+      },
+      "name": "PDF Summarizer Agent",
+      "description": "Automatically extracts and summarizes key content from PDF documents using LLM-based analysis.",
+      "url": "https://github.com/grycap/oscar-agents/tree/devel/crates/pdf-summarizer",
+      "version": "0.1.0",
+      "datePublished": "2026-05-31",
+      "keywords": [
+        "PDF",
+        "summarization",
+        "LLM",
+        "academic"
+      ],
+      "applicationCategory": "OSCAR Agent",
+      "memoryRequirements": "2 GiB",
+      "processorRequirements": [
+        "1 vCPU",
+        "0 GPU"
+      ],
+      "serviceType": "asynchronous",
+      "agentMode": "on-demand",
+      "isBasedOn": {
+        "@id": "#hermes-framework"
+      },
+      "agentSoul": {
+        "@id": "SOUL.md"
+      },
+      "agentSkills": [
+        {
+          "@id": "skills/pdf-extract/SKILL.md"
+        }
+      ],
+      "author": {
+        "@id": "#author"
+      },
+      "license": {
+        "@id": "#license"
+      },
+      "hasPart": [
+        {
+          "@id": "fdl.yml"
+        },
+        {
+          "@id": "script.sh"
+        },
+        {
+          "@id": "SOUL.md"
+        },
+        {
+          "@id": "skills/pdf-extract/SKILL.md"
+        },
+        {
+          "@id": "icon.png"
+        }
+      ]
+    },
+    {
+      "@id": "fdl.yml",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "PDF Summarizer Agent Deployment Definition",
+      "description": "OSCAR FDL deployment descriptor for the PDF Summarizer agent.",
+      "encodingFormat": "text/yaml"
+    },
+    {
+      "@id": "script.sh",
+      "@type": [
+        "File",
+        "SoftwareSourceCode"
+      ],
+      "name": "Hermes bootstrap script",
+      "description": "Crate-local Hermes bootstrap script; consumes resolved agent guidance from environment variables.",
+      "encodingFormat": "text/x-shellscript"
+    },
+    {
+      "@id": "SOUL.md",
+      "@type": [
+        "File",
+        "CreativeWork",
+        "AgentSoul"
+      ],
+      "name": "PDF Summarizer Soul",
+      "description": "Identity, behavior, and instructions for the PDF Summarizer agent.",
+      "encodingFormat": "text/markdown"
+    },
+    {
+      "@id": "skills/pdf-extract/SKILL.md",
+      "@type": [
+        "File",
+        "CreativeWork",
+        "AgentSkill"
+      ],
+      "name": "PDF Extract Skill",
+      "description": "Local Hermes skill for extracting text and metadata from PDF files.",
+      "encodingFormat": "text/markdown",
+      "applicationCategory": "Agent Skill"
+    },
+    {
+      "@id": "icon.png",
+      "@type": [
+        "File",
+        "ImageObject"
+      ],
+      "name": "PDF Summarizer Agent Icon",
+      "encodingFormat": "image/png"
+    },
+    {
+      "@id": "#hermes-framework",
+      "@type": "SoftwareApplication",
+      "name": "Hermes Agent runtime image",
+      "url": "https://github.com/grycap/oscar-agents/pkgs/container/hermes-agent",
+      "version": "v2026.5.29.2"
+    },
+    {
+      "@id": "#author",
+      "@type": "Organization",
+      "name": "GRyCAP"
+    },
+    {
+      "@id": "#license",
+      "@type": "CreativeWork",
+      "name": "MIT License",
+      "url": "https://opensource.org/license/mit",
+      "identifier": "SPDX:MIT"
+    },
+    {
+      "@id": "https://github.com/grycap/oscar-agents/tree/devel/profiles/oscar-agent-1.1",
+      "@type": "Profile",
+      "name": "OSCAR Agent Profile 1.1",
+      "description": "Agent-specific extension of RO-Crate 1.2."
+    }
+  ]
+}
